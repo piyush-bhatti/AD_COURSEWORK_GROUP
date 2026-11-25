@@ -1,0 +1,18 @@
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lrr}
+    \toprule
+    Quantity & T0 = 3 months, 90 fixings (contract of 3(b)) & T0 = 0, 180 fixings \\
+    \midrule
+    Plain MC price & 6.608985 & 4.555282 \\
+    SE plain (P = 10,000) & 0.097362 & 0.067270 \\
+    CV price & 6.467495 & 4.545132 \\
+    SE CV (P = 10,000) & 0.000996 & 0.001589 \\
+    Correlation & 0.999948 & 0.999721 \\
+    Variance reduction factor & 9563.314525 & 1793.266584 \\
+    Paths needed with CV & 1.045663 & 5.576416 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Variance of the plain and control variate estimators and the equivalent number of paths ($S_0=K=100$, $r=4\%$, $\sigma=25\%$).}
+  \label{tab:q3-paths}
+\end{table}

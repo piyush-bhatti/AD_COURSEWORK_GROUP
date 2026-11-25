@@ -1,0 +1,16 @@
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lrrr}
+    \toprule
+    Paths per CV estimate & Number of experiments & Std dev of CV estimates & SE of plain MC with 10,000 paths \\
+    \midrule
+    1 & 40000 & 0.1023 & 0.0974 \\
+    2 & 20000 & 0.0717 & 0.0974 \\
+    5 & 8000 & 0.0455 & 0.0974 \\
+    10 & 4000 & 0.0327 & 0.0974 \\
+    100 & 400 & 0.0107 & 0.0974 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Empirical standard deviation of control variate estimates built from very few paths.}
+  \label{tab:q3-paths-check}
+\end{table}

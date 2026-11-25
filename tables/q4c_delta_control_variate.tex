@@ -1,0 +1,17 @@
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lrrr}
+    \toprule
+    Quantity & Price (control: geometric price) & Delta (control: geometric delta) & Delta (control: geometric price) \\
+    \midrule
+    Plain MC estimate & 7.876528 & 0.572662 & 0.572662 \\
+    SE plain & 0.168719 & 0.008098 & 0.008098 \\
+    CV estimate & 7.560794 & 0.562426 & 0.561135 \\
+    SE CV & 0.002088 & 0.000803 & 0.005258 \\
+    Correlation & 0.999923 & 0.995069 & 0.760556 \\
+    Variance reduction factor & 6531.440518 & 101.643023 & 2.372169 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Control variate for the price and for the delta of the arithmetic Asian call ($P=5{,}000$).}
+  \label{tab:q4-cv}
+\end{table}

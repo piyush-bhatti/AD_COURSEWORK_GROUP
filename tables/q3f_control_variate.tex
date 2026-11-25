@@ -1,0 +1,19 @@
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lrrr}
+    \toprule
+    Quantity & T0 = 0, control = exact discrete formula & T0 = 0, control = continuous formula & T0 = 3 months (contract of 3(e)), exact discrete \\
+    \midrule
+    Arithmetic MC & 5.3358 & 5.3358 & 7.8765 \\
+    Geometric MC & 5.1295 & 5.1295 & 7.7693 \\
+    Geometric analytic & 5.1121 & 5.0893 & 7.4562 \\
+    b & 1.0341 & 1.0341 & 1.0084 \\
+    Correlation & 0.9996 & 0.9996 & 0.9999 \\
+    Control variate estimate & 5.3178 & 5.2942 & 7.5608 \\
+    SE plain MC & 0.1125 & 0.1125 & 0.1687 \\
+    SE control variate & 0.0032 & 0.0032 & 0.0021 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Control variate estimate of the arithmetic Asian call ($P=5{,}000$).}
+  \label{tab:q3-cv}
+\end{table}
