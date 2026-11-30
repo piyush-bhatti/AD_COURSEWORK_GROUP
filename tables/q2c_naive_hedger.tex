@@ -1,5 +1,7 @@
 \begin{table}[H]
   \centering
+  \small
+  \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
   \begin{tabular}{lrrr}
     \toprule
     Hedger (4\% then 28\%, N = 52) & Mean error & Variance & Std dev \\
@@ -7,7 +9,7 @@
     Correct: remaining RMS volatility & -0.0065 & 1.6737 & 1.2937 \\
     Naive: constant 20\% & 0.0403 & 2.7319 & 1.6529 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
   \caption{Correct versus naive hedging volatility (4\% then 28\%, weekly hedging).}
   \label{tab:q2-naive}
 \end{table}

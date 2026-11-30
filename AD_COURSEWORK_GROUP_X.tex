@@ -111,7 +111,7 @@ The errors are centred on zero for every $N$, so on average the hedge reproduces
 
 \subq{1(e) Mean and variance of the hedging error}
 \input{tables/q1e_error_moments.tex}
-The mean is a few cents at most against a premium of 6.00, so discrete hedging adds noise but no bias. The variance falls in proportion to $N$ (it divides by 4.2 from $N=12$ to 52, where $N$ rises 4.3 times, and by 4.9 from 52 to 252, where $N$ rises 4.8 times), so the standard deviation falls like $1/\sqrt N$: to halve the risk we must hedge four times as often. The simulated standard deviations match the standard approximation $\sqrt{\pi/4}\,\text{vega}\,\sigma/\sqrt N$ (last column) within about 1.5\%.
+The mean is a few cents at most against a premium of 6.00, so discrete hedging adds noise but no bias. The variance is inversely proportional to $N$ (it divides by 4.2 from $N=12$ to 52, where $N$ rises 4.3 times, and by 4.9 from 52 to 252, where $N$ rises 4.8 times), so the standard deviation falls like $1/\sqrt N$: to halve the risk we must hedge four times as often. The simulated standard deviations match the standard approximation $\sqrt{\pi/4}\,\text{vega}\,\sigma/\sqrt N$ (last column) within about 1.5\%.
 
 \subq{1(f) Realised volatility against the replication error}
 \begin{figure}[!ht]\centering
@@ -119,11 +119,11 @@ The mean is a few cents at most against a premium of 6.00, so discrete hedging a
 \caption{Replication error against realised volatility ($N=12,52,252$; same parameters as Figure~\ref{fig:q1-error}).}
 \label{fig:q1-realvol}
 \end{figure}
-The pattern is a clear downward slope (correlation $-0.84$, $-0.82$, $-0.81$ for $N=12,52,252$). The hedger sold the put, so she is \emph{short gamma}. Over one hedging interval her profit is approximately $\tfrac12\Gamma S^2\big(\sigma^2\Delta t-(\Delta S/S)^2\big)$: the first term is the time decay she earns, priced with $\sigma=20\%$, and the second is what she loses on the actual move. If the stock turns out more volatile than 20\% she loses, if it is calmer she gains. The points would lie on a line if hedging were continuous; the scatter around it is discretisation noise and shrinks with $N$.
+The pattern is a clear downward slope (correlation $-0.84$, $-0.82$, $-0.81$ for $N=12,52,252$). The hedger sold the put, so she is \emph{short gamma}. Over one hedging interval her profit is approximately $\tfrac12\Gamma S^2\big(\sigma^2\Delta t-(\Delta S/S)^2\big)$: the first term is the time decay she earns, priced with $\sigma=20\%$, and the second is what she loses on the actual move. If the stock turns out more volatile than 20\% she loses, if it is calmer she gains. The relationship is not an exact line because the error is a gamma-weighted sum: the same move costs more when it happens near the strike, where gamma is high, than far from it. The range of realised volatility also narrows as $N$ grows, because 252 returns measure the variance far more precisely than 12, so the cloud contracts towards the point $(20\%,\,0)$.
 
 \subq{1(g) Average gamma against the replication error}
 \begin{figure}[!ht]\centering
-\includegraphics[width=0.9\linewidth]{q1g_error_vs_average_gamma.pdf}
+\includegraphics[width=\linewidth]{q1g_error_vs_average_gamma.pdf}
 \caption{Replication error against the average gamma along each path ($N=12,52,252$).}
 \label{fig:q1-gamma}
 \end{figure}
@@ -145,7 +145,7 @@ The three puts have exactly the same value, 6.0040, and the same delta. With a d
 \subq{2(b) \texttt{DeltaHedgeTV}}
 In \texttt{DeltaHedgeTV} the stock is simulated with the true volatility of each period (4\% then 28\%, or 28\% then 4\%). The Black-Scholes input at time $t$ is the root-mean-square volatility of the \emph{remaining} life, $\sigma_{\text{rem}}(t)=\sqrt{\int_t^T\sigma(u)^2du\,/\,(T-t)}$, used for the premium, delta and gamma. As the time to maturity falls, this average moves from the full-period 20\% towards the volatility of the period that is still to come (Figure~\ref{fig:q2-remaining}): for 4\%/28\% it rises to 28\% at mid-life and stays there, for 28\%/4\% it falls to 4\%.
 \begin{figure}[!ht]\centering
-\includegraphics[width=0.38\linewidth]{q2b_remaining_volatility.pdf}
+\includegraphics[width=0.5\linewidth]{q2b_remaining_volatility.pdf}
 \caption{Volatility used by the hedger (RMS volatility of the remaining life) against calendar time.}
 \label{fig:q2-remaining}
 \end{figure}
@@ -168,9 +168,9 @@ In both cases the hedge still works on average (mean error close to zero) becaus
 \label{fig:q2-three}
 \end{figure}
 \input{tables/q2e_error_by_half.tex}
-\textbf{Constant against split.} The option value and delta today are identical, but the hedging error is not. The error made in one hedging interval grows with $\Gamma^2\sigma^4\Delta t^2$, so the total error variance follows the time-average of $\sigma(t)^4$, not of $\sigma^2$. This average is $0.0031$ for the split cases against $0.20^4=0.0016$ for the flat case, a ratio of $1.92$, which matches the measured ratios (1.78--1.94). Volatility that is concentrated in one half is hedged worse than the same total variance spread evenly.
+\textbf{Constant against split.} The option value and delta today are identical, but the hedging error is not. The variance of the error made in one hedging interval grows with $\Gamma^2\sigma^4\Delta t^2$, so the total error variance follows the time-average of $\sigma(t)^4$, not of $\sigma^2$. This average is $0.0031$ for the split cases against $0.20^4=0.0016$ for the flat case, a ratio of $1.92$, which matches the measured ratios (1.78--1.94). Volatility that is concentrated in one half is hedged worse than the same total variance spread evenly.
 
-\textbf{Low first against high first.} The risk sits entirely in the volatile half (last table: 99.97\% of the error variance is made in the second half for 4\%/28\%, and 99.85\% in the first half for 28\%/4\%). The two orderings are close (the variances are 0 to 7\% apart, with no consistent winner across the three frequencies). The small difference we see is in where the error occurs: with low volatility first the errors are bigger when the stock finishes near the strike (standard deviation 1.61 against 1.49 for $|S(T)-K|<5$), and with high volatility first they are bigger when it finishes far from it (0.92 against 0.86 for $|S(T)-K|>20$).
+\textbf{Low first against high first.} The risk sits entirely in the volatile half (last table: 99.97\% of the error variance is made in the second half for 4\%/28\%, and 99.85\% in the first half for 28\%/4\%). The two orderings are close (the 4\%/28\% variance is the higher of the two at every frequency, but only by 0 to 7\%). The small difference we see is in where the error occurs: with low volatility first the errors are bigger when the stock finishes near the strike (standard deviation 1.61 against 1.49 for $|S(T)-K|<5$), and with high volatility first they are bigger when it finishes far from it (0.92 against 0.86 for $|S(T)-K|>20$).
 
 \textbf{Why the right hedging volatility matters.} A hedger who ignores the term structure and keeps using a flat 20\% when the truth is 4\%/28\% (weekly) has error variance 2.73 instead of 1.67, and a positive mean error (+0.04).
 
@@ -186,7 +186,7 @@ The option lasts six months ($T=0.5$). Averaging starts after three months ($T_0
 With $S_0=K=100$, $r=4\%$, $\sigma=25\%$, no dividends and $P=10{,}000$, the arithmetic average call is worth \textbf{6.609} (standard error 0.097, 95\% confidence interval $[6.418,\,6.800]$). The European call with the same strike and expiry is worth 8.008: averaging the price over the last three months smooths out part of the volatility, so the Asian option is cheaper.
 
 \subq{3(c) Adding the geometric average}
-The function below takes the \emph{same} matrix of normals for both options and returns both prices. On every path the geometric average is never larger than the arithmetic one, so the geometric call is cheaper (see the table in 3(e): 7.769 against 7.877).
+The function below takes the \emph{same} matrix of normals for both options and returns both prices. With the parameters of 3(b) it gives 6.609 for the arithmetic call and 6.535 for the geometric call. On every path the geometric average is never larger than the arithmetic one, so the geometric call is always the cheaper of the two (the same holds in 3(e): 7.769 against 7.877).
 \lstinputlisting{code/q3c_asian_geometric.py}
 
 \subq{3(d) Variances and covariance}
@@ -217,7 +217,7 @@ We use the parameters of 3(e) ($S_0=K=100$, $r=5\%$, $q=1\%$, $\sigma=30\%$, $T=
 
 \subq{4(a) Finite-difference delta}
 \begin{figure}[!ht]\centering
-\includegraphics[width=0.92\linewidth]{q4a_finite_difference_delta.pdf}
+\includegraphics[width=\linewidth]{q4a_finite_difference_delta.pdf}
 \caption{Finite-difference delta against the bump size $h$ with common and with independent random numbers (the dashed line is the 100,000-path reference 0.5625).}
 \label{fig:q4-fd}
 \end{figure}
@@ -231,7 +231,7 @@ The pathwise delta is $\mathbf{0.5727}$ (standard error 0.0081), within 1.3 stan
 
 \subq{4(c) Control variate for the delta}
 \begin{figure}[!ht]\centering
-\includegraphics[width=0.5\linewidth]{q4c_control_variate_scatter.pdf}
+\includegraphics[width=0.72\linewidth]{q4c_control_variate_scatter.pdf}
 \caption{Arithmetic against geometric pathwise estimator, per path ($P=5{,}000$).}
 \label{fig:q4-cv}
 \end{figure}

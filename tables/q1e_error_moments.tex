@@ -1,5 +1,7 @@
 \begin{table}[H]
   \centering
+  \small
+  \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
   \begin{tabular}{lrrrrr}
     \toprule
     N & Mean error & Variance & Std dev & Std dev / premium & Theory std dev \\
@@ -8,7 +10,7 @@
     52 & -0.0140 & 0.9038 & 0.9507 & 0.1583 & 0.9374 \\
     252 & 0.0005 & 0.1863 & 0.4317 & 0.0719 & 0.4258 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
   \caption{Mean and variance of the hedging error over 10,000 paths ($S_0=K=100$, $r=4\%$, $\sigma=20\%$, $\mu=8\%$, $T=1$).}
   \label{tab:q1-moments}
 \end{table}

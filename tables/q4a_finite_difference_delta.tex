@@ -1,5 +1,7 @@
 \begin{table}[H]
   \centering
+  \small
+  \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
   \begin{tabular}{lrrrr}
     \toprule
     Bump h & Delta (common random numbers) & SE (common) & Delta (independent random numbers) & SE (independent) \\
@@ -16,7 +18,7 @@
     5.0000 & 0.6219 & 0.0077 & 0.5875 & 0.0517 \\
     10.0000 & 0.6713 & 0.0073 & 0.6511 & 0.0281 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
   \caption{Finite-difference delta of the arithmetic Asian call for different bump sizes ($P=5{,}000$).}
   \label{tab:q4-fd}
 \end{table}

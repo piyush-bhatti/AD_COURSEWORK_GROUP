@@ -1,5 +1,7 @@
 \begin{table}[H]
   \centering
+  \small
+  \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
   \begin{tabular}{lrrr}
     \toprule
     Option & MC price & Variance of payoffs & Standard error \\
@@ -7,7 +9,7 @@
     Arithmetic average call & 7.8765 & 142.3310 & 0.1687 \\
     Geometric average call & 7.7693 & 139.9554 & 0.1673 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
   \caption{Arithmetic and geometric Asian call prices ($S_0=K=100$, $r=5\%$, $q=1\%$, $\sigma=30\%$, $P=5{,}000$).}
   \label{tab:q3-results}
 \end{table}

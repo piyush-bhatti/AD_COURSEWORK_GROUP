@@ -1,5 +1,7 @@
 \begin{table}[H]
   \centering
+  \small
+  \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
   \begin{tabular}{lrrr}
     \toprule
     N & Mean realised vol & Std of realised vol & Correlation with error \\
@@ -8,7 +10,7 @@
     52 & 0.1992 & 0.0196 & -0.8185 \\
     252 & 0.1998 & 0.0090 & -0.8058 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
   \caption{Realised volatility and its correlation with the replication error.}
   \label{tab:q1-realvol}
 \end{table}

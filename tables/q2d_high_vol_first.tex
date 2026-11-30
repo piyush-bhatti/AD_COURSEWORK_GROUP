@@ -1,5 +1,7 @@
 \begin{table}[H]
   \centering
+  \small
+  \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
   \begin{tabular}{lrrrrrr}
     \toprule
     Case & N & Mean error & Variance & Std dev & Mean abs error & Variance / constant case \\
@@ -8,7 +10,7 @@
     28\% then 4\% & 52 & -0.0156 & 1.6227 & 1.2739 & 0.9685 & 1.7955 \\
     28\% then 4\% & 252 & -0.0005 & 0.3389 & 0.5822 & 0.4412 & 1.8191 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
   \caption{Hedging error when the high-volatility period comes first ($\mu=8\%$, 10,000 paths).}
   \label{tab:q2-reversed}
 \end{table}

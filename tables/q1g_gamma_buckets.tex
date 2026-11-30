@@ -1,15 +1,17 @@
 \begin{table}[H]
   \centering
+  \small
+  \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
   \begin{tabular}{lrrrr}
     \toprule
-    Gamma bucket & Mean average gamma & Mean error & Std dev of error & Mean distance |S(T) - K| \\
+    Gamma bucket & Mean average gamma & Mean error & Std dev of error & Mean distance $|$S(T) - K$|$ \\
     \midrule
     Lowest 25\% & 0.0088 & -0.1664 & 0.5307 & 33.5005 \\
     25-50\% & 0.0161 & -0.0782 & 0.7629 & 19.8262 \\
     50-75\% & 0.0223 & -0.0301 & 1.0084 & 12.1165 \\
     Highest 25\% & 0.0293 & 0.2189 & 1.2860 & 5.6626 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
   \caption{Replication error by quartile of average gamma (weekly hedging, 10,000 paths).}
   \label{tab:q1-gamma}
 \end{table}
