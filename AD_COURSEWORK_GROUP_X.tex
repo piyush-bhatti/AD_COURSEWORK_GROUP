@@ -1,96 +1,50 @@
 %=============================================================================
-%  AD_COURSEWORK_GROUP_X.tex
-%
-%  Advanced Derivatives -- Coursework report template (2026-27)
-%
-%  How to use it:
-%   1. Replace "X" in the group number below and fill in the names/IDs.
-%   2. Work through Questions 1-4. Every grey box is a placeholder for a
-%      figure, a table or a code listing. The italic line under each heading
-%      restates what the question asks -- delete it before you submit.
-%   3. Delete the appendix "Hints" section from your final PDF.
-%
-%  The report (excluding the cover page) must be at most 10 pages.
+%  AD_COURSEWORK_GROUP_X.tex -- Advanced Derivatives coursework report 2026-27
+%  Every figure (figures/*.pdf), table (tables/*.tex) and code listing (code/*.py)
+%  is written by, or copied from, the notebook AD_COURSEWORK_GROUP_X.ipynb.
+%  The blank template is kept as AD_COURSEWORK_GROUP_X_template.tex.
 %=============================================================================
-\documentclass[12pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 
-\usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[a4paper,margin=2cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{xcolor}
-\usepackage{xspace}
 \usepackage{booktabs}
-\usepackage{tabularx}
 \usepackage{float}
 \usepackage{caption}
 \usepackage{listings}
-\usepackage{enumitem}
 \usepackage{hyperref}
 
 \definecolor{linkblue}{RGB}{0,70,140}
-\hypersetup{colorlinks=true, linkcolor=linkblue, urlcolor=linkblue,
-            citecolor=linkblue}
-
+\hypersetup{colorlinks=true, linkcolor=linkblue, urlcolor=linkblue, citecolor=linkblue}
 \graphicspath{{figures/}}
+\captionsetup{font=small,skip=3pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{6pt}
+\setlength{\intextsep}{6pt}
 
 \lstset{
   language=Python,
-  basicstyle=\ttfamily\small,
+  basicstyle=\ttfamily\fontsize{6.4}{7.5}\selectfont,
   keywordstyle=\color{blue},
   commentstyle=\color{green!50!black},
   stringstyle=\color{red!70!black},
   showstringspaces=false,
-  numbers=left,
-  numberstyle=\tiny,
-  stepnumber=1,
   frame=single,
-  breaklines=true
+  framesep=2pt,
+  breaklines=true,
+  columns=fullflexible,
+  aboveskip=3pt,
+  belowskip=3pt
 }
 
-%-----------------------------------------------------------------------------
-%  Template macros -- replace the boxes, do not redefine them
-%-----------------------------------------------------------------------------
+% Sub-question heading (the question text itself is in the brief, so it is not repeated)
+\newcommand{\subq}[1]{\subsection*{#1}}
+\newcommand{\sect}[1]{\section*{#1}}
 
-% Framed "Answer." line that opens every sub-question.
-\newcommand{\subq}[2]{%
-  \subsection*{#1}%
-  \noindent\textit{#2}\par\medskip
-  \noindent\textbf{Answer.}\par}
-
-% Placeholder for a figure.  Usage: \figplaceholder[width]{caption}{label}
-\newcommand{\figplaceholder}[3][0.85\textwidth]{%
-  \begin{figure}[H]
-    \centering
-    \fbox{\parbox[c][3.4cm][c]{#1}{\centering\color{gray}\small
-      FIGURE PLACEHOLDER\\[2mm]
-      replace this box with\\[1mm]
-      \texttt{\textbackslash includegraphics[width=\textbackslash linewidth]\{...\}}}}
-    \caption{#2}
-    \label{#3}
-  \end{figure}}
-
-% Placeholder for a table.  Usage: \tabplaceholder{caption}{label}
-\newcommand{\tabplaceholder}[2]{%
-  \begin{table}[H]
-    \centering
-    \fbox{\parbox[c][2.4cm][c]{0.85\textwidth}{\centering\color{gray}\small
-      TABLE PLACEHOLDER\\[2mm]
-      paste the output of \texttt{df.to\_latex(...)}}}
-    \caption{#1}
-    \label{#2}
-  \end{table}}
-
-% Placeholder for a code listing.  Usage: \codeslot{description}
-\newcommand{\codeslot}[1]{%
-  \begin{center}
-    \fbox{\parbox{0.9\textwidth}{\centering\color{gray}\small
-      CODE PLACEHOLDER: #1\\[1mm]
-      use \texttt{\textbackslash lstinputlisting[language=Python]\{...\}}}}
-  \end{center}}
-
-%-----------------------------------------------------------------------------
 \begin{document}
 
 %-----------------------------------------------------------------------------
@@ -120,314 +74,168 @@
 \end{tabular}
 
 \vfill
-{\large Deadline: Tuesday 1 December 2026}\\[3mm]
-{\normalsize Upload as \texttt{AD\_COURSEWORK\_GROUP\_X.zip}}
+{\large Deadline: Tuesday 1 December 2026}
 \vspace*{1.5cm}
 \end{titlepage}
 
-%-----------------------------------------------------------------------------
-%  SUBMISSION CHECKLIST
-%-----------------------------------------------------------------------------
-\section*{Submission checklist}
-\begin{center}
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item The ZIP contains this PDF report and \textbf{one} notebook or
-        \texttt{.py} file with all the code for Questions 1--4.
-  \item The report answers all questions \textbf{in order}, with every table
-        and figure printed in the PDF (do not refer to the notebook for them).
-  \item Excluding this cover page, the report is at most \textbf{12 pages}.
-  \item The code is split clearly by question, commented, and your results are
-        explained in plain English.
-  \item No Word documents. PDF only.
-\end{itemize}
-\end{center}
-
-\section*{Explanation \LaTeX}
-\begin{itemize}
-  \item You can use this template with a local \LaTeX\xspace installation (e.g.
-    TexMaker (editor) and a local \LaTeX\xspace installation (TexLive, MikTeX,
-    MacTeX)) or usign \href{overleaf.com}{Overleaf} (easiest).
-  \item For those that would like to learn more See
-    \href{https://www.youtube.com/watch?v=0ivLZh9xK1Q&list=PL1D4EAB31D3EBC449}{LaTeX
-    course} for a good course.
-  \item Feel free to use an AI assistant to help you with the \LaTeX\xspace part.
-\end{itemize}
-
-\newpage
 %=============================================================================
-\section*{Question 1: Black-Scholes-Merton hedging}
+\sect{Question 1: Black-Scholes-Merton hedging}
 %=============================================================================
 
 \subq{1(a) Using the FinancePy library}
-{Install FinancePy and call the model functions
-(\texttt{bs\_value}, \texttt{bs\_delta}, \ldots) directly instead of going
-through the \texttt{EquityOptions} wrapper, which is much slower.}
-\codeslot{the import and the direct library calls you use}
+We call FinancePy's compiled Black-Scholes functions \texttt{bs\_value}, \texttt{bs\_delta} and \texttt{bs\_gamma} directly, never through the slow \texttt{EquityOptions} class. Their names differ between FinancePy releases, so a small loader tries each known layout. In all of them the arguments are $(S,T,K,r,q,\sigma,\text{option type})$, and they accept arrays, so one call prices every hedging date of a path at once.
+\begin{lstlisting}
+from financepy.utils.global_types import OptionTypes
+bs_value, bs_delta, bs_gamma = LoadBlackScholesFunctions()   # version-proof loader, see the notebook
+PUT = OptionTypes.EUROPEAN_PUT.value
+premium = bs_value(S0, T, K, r, q, sigma, PUT)               # arguments: (S, T, K, r, q, sigma, option type)
+deltas  = bs_delta(spots, times_to_expiry, K, r, q, sigma, PUT)   # arrays are accepted: one call per path
+gammas  = bs_gamma(spots, times_to_expiry, K, r, q, sigma, PUT)
+\end{lstlisting}
 
 \subq{1(b) The \texttt{DeltaHedge} function}
-{Write a function that simulates delta hedging of a European put from trade
-date to expiry using a self-financing portfolio. Inputs: $K$, $S$, $r$,
-$\mu$, $\sigma$, $T$ and the number of hedges per year $N$. Output: a tuple
-with the terminal stock price, the option payoff, the realised variance of
-returns, the replicating error (portfolio value minus payoff) and the
-average gamma over the hedging period.}
-\codeslot{the full definition of \texttt{DeltaHedge}}
+We sell one European put and hedge it with stock and cash. The stock follows a lognormal path with real-world drift $\mu$ and volatility $\sigma_{\text{Real}}$ (\texttt{sigma\_real}, equal to $\sigma$ unless stated). The hedger uses $\sigma$ in Black-Scholes. On the trade date she receives the premium, buys $\Delta_0$ shares ($\Delta<0$ for a put, so she is short stock) and keeps the rest as cash. On every later hedge date the cash earns interest, the share position is moved to the new delta, and the trade is paid from the cash account (self-financing). At expiry she liquidates the stock, and the \emph{replicating error} is the portfolio value minus the payoff (positive means the hedger gained). The function returns the 5-tuple (terminal price, payoff, realised variance $\sum(\ln S_{i+1}/S_i)^2/T$, replicating error, average gamma over the hedge dates).
+\lstinputlisting{code/q1b_deltahedge.py}
 
 \subq{1(c) Running 10,000 paths}
-{Write a second function that calls \texttt{DeltaHedge} over 10,000
-independent paths and returns the results in a convenient (e.g.\ DataFrame)
-form. Include a clear listing of the code.}
-\codeslot{the path-loop / vectorised wrapper}
+\texttt{HedgingSimulation} calls \texttt{DeltaHedge} once per path with one shared random generator (one seed, so every number is reproducible) and returns a DataFrame with one row per path.
+\lstinputlisting{code/q1c_simulation.py}
 
-\subq{1(d) Hedging error versus terminal stock price}
-{For $S(0)=100$, $K=100$, $r=4\%$, $T=1$, $\sigma=20\%$ and $\mu=8\%$,
-scatter the hedging error ($y$) against the terminal stock price ($x$) for
-$N=12$, $N=52$ and $N=252$, using different colours or symbols.}
-\figplaceholder{Hedging error against terminal stock price for $N=12$, $52$
-and $252$. Caption must state the parameters.}{fig:q1-error}
+\subq{1(d) Hedging error against terminal stock price}
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.52\linewidth]{q1d_error_vs_terminal_price.pdf}
+\caption{Hedging error against terminal stock price, 10,000 paths per frequency ($S_0=K=100$, $r=4\%$, $\sigma=20\%$, $\mu=8\%$, $T=1$; $N=12$, $52$, $252$).}
+\label{fig:q1-error}
+\end{figure}
+The errors are centred on zero for every $N$, so on average the hedge reproduces the put payoff even though the stock grows at 8\% rather than at $r$. The cloud tightens as we hedge more often. It is widest when the stock ends near the strike and almost vanishes far from it: near the strike the delta swings quickly between $-1$ and $0$ (high gamma), so a hedge that is frozen between two dates is badly out of date there.
 
 \subq{1(e) Mean and variance of the hedging error}
-{For each $N$, report the mean and the variance of the hedging error over
-10,000 paths in a simple table.}
-\tabplaceholder{Mean and variance of the hedging error over 10,000 paths.}
-{tab:q1-moments}
+\input{tables/q1e_error_moments.tex}
+The mean is a few cents at most against a premium of 6.00, so discrete hedging adds noise but no bias. The variance falls in proportion to $N$ (it divides by 4.2 from $N=12$ to 52, where $N$ rises 4.3 times, and by 4.9 from 52 to 252, where $N$ rises 4.8 times), so the standard deviation falls like $1/\sqrt N$: to halve the risk we must hedge four times as often. The simulated standard deviations match the standard approximation $\sqrt{\pi/4}\,\text{vega}\,\sigma/\sqrt N$ (last column) within about 1.5\%.
 
-\subq{1(f) Realised volatility and the replication error}
-{Scatter the realised volatility against the replication error and explain
-the pattern you see.}
-\figplaceholder{Replication error against realised volatility.}{fig:q1-realvol}
+\subq{1(f) Realised volatility against the replication error}
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.5\linewidth]{q1f_error_vs_realised_vol.pdf}
+\caption{Replication error against realised volatility ($N=12,52,252$; same parameters as Figure~\ref{fig:q1-error}).}
+\label{fig:q1-realvol}
+\end{figure}
+The pattern is a clear downward slope (correlation $-0.84$, $-0.82$, $-0.81$ for $N=12,52,252$). The hedger sold the put, so she is \emph{short gamma}. Over one hedging interval her profit is approximately $\tfrac12\Gamma S^2\big(\sigma^2\Delta t-(\Delta S/S)^2\big)$: the first term is the time decay she earns, priced with $\sigma=20\%$, and the second is what she loses on the actual move. If the stock turns out more volatile than 20\% she loses, if it is calmer she gains. The points would lie on a line if hedging were continuous; the scatter around it is discretisation noise and shrinks with $N$.
 
-\subq{1(g) Average gamma and the replication error}
-{In addition to the delta, compute the gamma at each hedging date. Scatter
-the replication error against the average gamma along each path and explain
-the pattern.}
-\figplaceholder{Replication error against average gamma.}{fig:q1-gamma}
+\subq{1(g) Average gamma against the replication error}
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.9\linewidth]{q1g_error_vs_average_gamma.pdf}
+\caption{Replication error against the average gamma along each path ($N=12,52,252$).}
+\label{fig:q1-gamma}
+\end{figure}
+\input{tables/q1g_gamma_buckets.tex}
+The picture is a funnel that opens to the right: paths with a low average gamma all have small errors, while paths with a high average gamma can have large errors of either sign. The standard deviation of the error more than doubles from the lowest to the highest gamma quartile (0.53 to 1.29). Gamma is how fast the delta changes when the stock moves, and between two hedge dates our share position is frozen, so the hedge goes out of date by roughly gamma times the stock move. A high average gamma means the stock stayed near the strike (last column), where delta is most sensitive. So gamma tells us mainly the \emph{size} of the error, not its sign; the sign is set by realised against implied volatility (part f). The small positive mean error in the top quartile is consistent with this: paths that hover near the strike tend to have slightly lower realised volatility.
 
-\subq{1(h) Drift sensitivity}
-{Repeat the exercise for $\mu=2.5\%,\,5.0\%,\,7.5\%,\,10\%$ with $N=52$ and
-10,000 paths. Report the mean absolute error and the variance of the
-hedging error in a table. Is the effect of the drift small or large?}
-\tabplaceholder{Hedging error statistics for different drift assumptions
-($N=52$, 10,000 paths).}{tab:q1-drift}
+\subq{1(h) Does the drift matter?}
+\input{tables/q1h_drift.tex}
+When $\mu$ goes from 2.5\% to 10\% the share of paths ending in the money falls a lot (49\% to 34\%), but the mean absolute error only moves from 0.72 to 0.70 and the variance from 0.93 to 0.89 (about 4\%). The mean error stays within 1.5 cents of zero. So the drift changes the hedging by \emph{very little}. This is the core message of Black-Scholes-Merton: the delta hedge removes the exposure to the direction of the stock, so its expected return does not matter for the cost of replicating the option. That is why $\mu$ does not appear in the formula and we price with $r$.
 
-\newpage
 %=============================================================================
-\section*{Question 2: Time-varying volatility}
+\sect{Question 2: Time-varying volatility}
 %=============================================================================
 
-\subq{2(a) A two-period volatility term structure}
-{Value a put with $S(0)=100$, $K=100$, $r=4\%$ and $T=1$ when the
-volatility is $4\%$ over the first half of the option's life and $28\%$ over
-the second half. Compare with the flat $\sigma=20\%$ value and explain why
-they agree.}
-\tabplaceholder{Put values: piecewise volatility ($4\%$ then $28\%$) versus
-flat $20\%$.}{tab:q2-termstructure}
+\subq{2(a) Pricing with a piecewise volatility}
+\input{tables/q2a_put_values.tex}
+The three puts have exactly the same value, 6.0040, and the same delta. With a deterministic volatility the only thing that matters on the trade date is the total variance delivered over the life of the option, $\int_0^T\sigma(u)^2du=\tfrac12 0.04^2+\tfrac12 0.28^2=0.04=0.20^2$, not the order in which it arrives.
 
 \subq{2(b) \texttt{DeltaHedgeTV}}
-{Adapt \texttt{DeltaHedge} so that the volatility can vary over time
-(\texttt{DeltaHedgeTV}). Explain how the volatility used for pricing and for
-the stock path changes as time to maturity decreases.}
-\codeslot{the full definition of \texttt{DeltaHedgeTV}}
+In \texttt{DeltaHedgeTV} the stock is simulated with the true volatility of each period (4\% then 28\%, or 28\% then 4\%). The Black-Scholes input at time $t$ is the root-mean-square volatility of the \emph{remaining} life, $\sigma_{\text{rem}}(t)=\sqrt{\int_t^T\sigma(u)^2du\,/\,(T-t)}$, used for the premium, delta and gamma. As the time to maturity falls, this average moves from the full-period 20\% towards the volatility of the period that is still to come (Figure~\ref{fig:q2-remaining}): for 4\%/28\% it rises to 28\% at mid-life and stays there, for 28\%/4\% it falls to 4\%.
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.38\linewidth]{q2b_remaining_volatility.pdf}
+\caption{Volatility used by the hedger (RMS volatility of the remaining life) against calendar time.}
+\label{fig:q2-remaining}
+\end{figure}
+\lstinputlisting{code/q2b_deltahedgetv.py}
 
-\subq{2(c) Hedging performance with time-varying volatility}
-{Repeat the hedging experiment of 1(d) for the piecewise volatility case and
-compare with the constant volatility results.}
-\figplaceholder{Hedging error against terminal stock price, piecewise versus
-constant volatility.}{fig:q2-hedge}
-\tabplaceholder{Mean and variance of the hedging error: constant versus
-time-varying volatility.}{tab:q2-compare}
-
-\subq{2(d) Reversing the volatility structure}
-{Now let the first half have $\sigma=28\%$ and the second half $\sigma=4\%$.
-Repeat the analysis and report the results.}
-\tabplaceholder{Hedging error statistics when the high-volatility period
-comes first.}{tab:q2-reversed}
+\subq{2(c)--(d) Hedging performance with 4\%/28\% and with 28\%/4\%}
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.49\linewidth]{q2c_error_low_vol_first.pdf}\hfill
+\includegraphics[width=0.49\linewidth]{q2d_error_high_vol_first.pdf}
+\caption{Hedging error against terminal price for 4\% then 28\% (left) and 28\% then 4\% (right), $N=12,52,252$, $\mu=8\%$.}
+\label{fig:q2-hedge}
+\end{figure}
+\input{tables/q2e_three_cases.tex}
+In both cases the hedge still works on average (mean error close to zero) because the hedger uses the correct remaining volatility, and the error variance still falls like $1/N$. But the hedge is much less precise: the variance is 1.78 to 1.94 times that of the constant-volatility case at every frequency, even though the option is worth the same.
 
 \subq{2(e) Comparing the three cases}
-{Explain the differences (if any) between constant volatility, low volatility
-first and low volatility second. Support the discussion with your tables and
-figures.}
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.9\linewidth]{q2e_three_cases.pdf}
+\caption{Weekly hedging ($N=52$): the three volatility structures side by side.}
+\label{fig:q2-three}
+\end{figure}
+\input{tables/q2e_error_by_half.tex}
+\textbf{Constant against split.} The option value and delta today are identical, but the hedging error is not. The error made in one hedging interval grows with $\Gamma^2\sigma^4\Delta t^2$, so the total error variance follows the time-average of $\sigma(t)^4$, not of $\sigma^2$. This average is $0.0031$ for the split cases against $0.20^4=0.0016$ for the flat case, a ratio of $1.92$, which matches the measured ratios (1.78--1.94). Volatility that is concentrated in one half is hedged worse than the same total variance spread evenly.
 
-\newpage
+\textbf{Low first against high first.} The risk sits entirely in the volatile half (last table: 99.97\% of the error variance is made in the second half for 4\%/28\%, and 99.85\% in the first half for 28\%/4\%). The two orderings are close (the variances are 0 to 7\% apart, with no consistent winner across the three frequencies). The small difference we see is in where the error occurs: with low volatility first the errors are bigger when the stock finishes near the strike (standard deviation 1.61 against 1.49 for $|S(T)-K|<5$), and with high volatility first they are bigger when it finishes far from it (0.92 against 0.86 for $|S(T)-K|>20$).
+
+\textbf{Why the right hedging volatility matters.} A hedger who ignores the term structure and keeps using a flat 20\% when the truth is 4\%/28\% (weekly) has error variance 2.73 instead of 1.67, and a positive mean error (+0.04).
+
 %=============================================================================
-\section*{Question 3: Asian options and the control variate technique}
+\sect{Question 3: Asian options and the control variate technique}
 %=============================================================================
 
-\subq{3(a) Pricing an arithmetic average Asian call}
-{Write a Monte-Carlo function that prices a 6-month arithmetic average Asian
-call. Averaging starts after 3 months and runs daily (use 90 days) to
-expiry. Include the code in the PDF.}
-\codeslot{the arithmetic Asian Monte-Carlo pricing function}
+\subq{3(a) Monte-Carlo price of an arithmetic average Asian call}
+The option lasts six months ($T=0.5$). Averaging starts after three months ($T_0=0.25$) and uses 90 daily fixings $T_0+j\,\Delta t$, $\Delta t=0.25/90$, $j=1,\dots,90$, the last one at expiry. The stock is simulated \emph{exactly} on these dates: one normal draw takes it from today to $T_0$ and 90 draws drive the daily steps. The discounted payoff is $e^{-rT}\max(\bar S-K,0)$; the price is its sample mean and the standard error is its standard deviation divided by $\sqrt P$.
+\lstinputlisting{code/q3a_asian_arithmetic.py}
 
 \subq{3(b) A first price}
-{Price the option for $S(0)=100$, $K=100$, $r=4\%$, $\sigma=25\%$ with
-$P=10{,}000$ paths. Report the price and its standard error.}
+With $S_0=K=100$, $r=4\%$, $\sigma=25\%$, no dividends and $P=10{,}000$, the arithmetic average call is worth \textbf{6.609} (standard error 0.097, 95\% confidence interval $[6.418,\,6.800]$). The European call with the same strike and expiry is worth 8.008: averaging the price over the last three months smooths out part of the volatility, so the Asian option is cheaper.
 
 \subq{3(c) Adding the geometric average}
-{Extend the function to price the geometric average option \emph{on the same
-paths and with the same random numbers}, returning both prices.}
-\codeslot{the joint arithmetic/geometric pricing function}
+The function below takes the \emph{same} matrix of normals for both options and returns both prices. On every path the geometric average is never larger than the arithmetic one, so the geometric call is cheaper (see the table in 3(e): 7.769 against 7.877).
+\lstinputlisting{code/q3c_asian_geometric.py}
 
 \subq{3(d) Variances and covariance}
-{Extend the function so that it returns five numbers: the geometric price,
-the arithmetic price, their two variances and the covariance of the
-discounted payoffs across the $P$ paths. Provide a code listing.}
-\codeslot{the function returning prices, variances and covariance}
+This function returns the vector [geometric price, arithmetic price, variance of the geometric discounted payoff, variance of the arithmetic discounted payoff, covariance of the two], all over the $P$ paths.
+\lstinputlisting{code/q3d_asian_variances.py}
 
 \subq{3(e) Numerical results}
-{Compute the arithmetic and geometric prices for $S(0)=100$, $r=5\%$,
-$q=1\%$, $\sigma=30\%$, $K=100$ and $P=5{,}000$ paths.}
-\tabplaceholder{Arithmetic and geometric Asian prices, variances and
-covariance ($P=5{,}000$).}{tab:q3-results}
+\input{tables/q3e_asian_prices.tex}
+For $S_0=100$, $r=5\%$, $q=1\%$, $\sigma=30\%$, $K=100$, $P=5{,}000$ the arithmetic call is worth 7.877 and the geometric call 7.769. The covariance of the two discounted payoffs is 141.13, so their correlation is $0.99992$: on each path the two payoffs are almost the same number, which is what makes the geometric option an excellent control variate. The standard error (0.17) is too large to quote a precise price, hence the next part.
 
-\subq{3(f) The control variate estimate}
-{With $T_0=0$, value the geometric option analytically and use it as a
-control variate for the arithmetic price. State the estimator you use and
-report the best estimate.}
+\subq{3(f) The control variate estimate ($T_0=0$)}
+With averaging from today we use daily fixings over the full six months: $n=180$ (90 days per three months), $t_j=jT/n$. Then $\ln G$ is normal with mean $m=\ln S_0+(r-q-\tfrac12\sigma^2)\,T\tfrac{n+1}{2n}$ and variance $v=\sigma^2T\tfrac{(n+1)(2n+1)}{6n^2}$, so the geometric call is $e^{-rT}\big(e^{m+v/2}N(d_1)-K\,N(d_2)\big)$ with $d_1=(m+v-\ln K)/\sqrt v$ and $d_2=d_1-\sqrt v$. This gives $5.1121$. The control variate estimator of the arithmetic price is
+\[
+\hat A_{cv}=\bar A-b\,\big(\bar G-G_{\text{exact}}\big),\qquad b=\frac{\operatorname{Cov}(A,G)}{\operatorname{Var}(G)}=1.034 .
+\]
+If the simulated geometric price is too high by some amount, the arithmetic price is too high by almost the same amount (correlation 0.9996), and the formula removes it. \textbf{Our best estimate is 5.318 with a standard error of 0.0032}, against 5.336 $\pm$ 0.1125 from plain Monte-Carlo with the same paths, a 35-fold reduction of the standard error. A check with 200,000 paths gives $5.3210\pm0.0005$, consistent with it. We use the exact formula for 180 fixings because the control variate needs the exact expectation of the \emph{simulated} geometric payoff. The continuous-averaging formula from the lecture ($5.0893$) values a slightly different contract and gives 5.294, which is 7 standard errors lower, so it should not be used here. The last column shows the same technique on the original contract of 3(e) ($T_0=3$ months): $7.561\pm0.002$ against $7.877\pm0.169$.
+\input{tables/q3f_control_variate.tex}
 
 \subq{3(g) Paths needed with the control variate}
-{Estimate how many paths the control variate method needs to reach the same
-variance (or confidence interval width) as the plain arithmetic simulation
-with $P=10{,}000$ paths. Show the calculation.}
-\tabplaceholder{Variance of the plain and control-variate estimators and the
-equivalent number of paths.}{tab:q3-paths}
+\input{tables/q3g_paths_needed.tex}
+For the contract of 3(b) the plain estimator has variance $\operatorname{Var}(A)/10{,}000$, standard error 0.0974. With the control variate each path has variance $\operatorname{Var}(A)(1-\rho^2)$ with $\rho=0.99995$, so the variance is reduced by a factor $1/(1-\rho^2)\approx 9{,}563$. The paths needed for the same variance are therefore $10{,}000(1-\rho^2)\approx\textbf{1 path}$ (1.05). The arithmetic and geometric averages over a daily window are almost the same random variable, so there is almost nothing left to estimate. To confirm this we built many control variate estimates from only a handful of paths (with $b$ from a pilot run).
+Over 40,000 experiments, estimates built from a single path have a spread of 0.102, equal to the plain standard error with 10,000 paths (0.097); with 2, 5, 10 and 100 paths the spread is 0.072, 0.046, 0.033 and 0.011. In practice we would still use a few hundred paths so that $b$ itself is estimated reliably. The table above also shows the case $T_0=0$ (180 fixings): $\rho=0.9997$, about 5.6 paths.
 
-\newpage
 %=============================================================================
-\section*{Question 4: The delta of the Asian option}
+\sect{Question 4: The delta of the Asian option}
 %=============================================================================
+We use the parameters of 3(e) ($S_0=K=100$, $r=5\%$, $q=1\%$, $\sigma=30\%$, $T=0.5$, $T_0=0.25$, 90 fixings, $P=5{,}000$).
 
 \subq{4(a) Finite-difference delta}
-{Compute the delta of the Asian option by finite differences,
-\begin{equation*}
-  \frac{\partial f}{\partial S(0)} \approx
-  \frac{f(S(0)+h) - f(S(0))}{h},
-\end{equation*}
-plot the delta for several bump sizes $h$ and explain which random numbers
-you reuse.}
-\figplaceholder{Finite-difference delta of the Asian option as a function of
-the bump size $h$.}{fig:q4-fd}
-\tabplaceholder{Delta estimates for the bump sizes considered.}{tab:q4-fd}
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.92\linewidth]{q4a_finite_difference_delta.pdf}
+\caption{Finite-difference delta against the bump size $h$ with common and with independent random numbers (the dashed line is the 100,000-path reference 0.5625).}
+\label{fig:q4-fd}
+\end{figure}
+\textbf{Random numbers.} In the first method $f(S_0+h)$ and $f(S_0)$ are computed from the \emph{same} matrix of normals (common random numbers); in the second, the bumped price uses fresh independent normals. With common random numbers the two prices move together, the noise cancels in the difference, and the standard error stays at 0.008 for every $h$. With independent numbers the noise of two separate prices is divided by $h$: the standard error is 2,367 at $h=0.0001$ and still 0.24 at $h=1$, so the estimate is useless for small bumps. \textbf{Bias against noise.} With common numbers the only error left is bias: the price is convex in $S_0$, so the forward difference over-states the slope, the estimate climbs from 0.5727 for small $h$ to 0.5816 at $h=1$ and 0.6713 at $h=10$. The best choice is therefore a small bump (below about 0.1). With independent numbers there is a real trade-off between noise (small $h$) and bias (large $h$) and no good choice.
 
 \subq{4(b) Pathwise delta}
-{Estimate the delta with the pathwise estimator
-\begin{equation*}
-  \frac{\partial f}{\partial S(0)}
-  = \mathbb{E}\left[e^{-rT}\,\mathbb{I}(\bar{S}>K)\,
-    \frac{\bar{S}}{S(0)}\right],
-\end{equation*}
-using the sample average over the Monte-Carlo paths and \emph{without}
-control variates.}
-\codeslot{the pathwise delta estimator}
-\tabplaceholder{Pathwise delta estimate and its standard error.}{tab:q4-pathwise}
+The pathwise estimator averages $e^{-rT}\,\mathbb I(\bar S>K)\,\bar S/S_0$ over the paths.
+\lstinputlisting{code/q4b_pathwise.py}
+\input{tables/q4b_pathwise_delta.tex}
+The pathwise delta is $\mathbf{0.5727}$ (standard error 0.0081), within 1.3 standard errors of the 100,000-path reference 0.5625. It is identical to the finite difference with a tiny bump and common random numbers, because that is exactly its limit when $h\to 0$, but it needs one simulation and no bump size, so there is no bias and no choice to make. A delta a little above one half makes sense for an at-the-money call.
 
 \subq{4(c) Control variate for the delta}
-{Investigate whether the geometric-average control variate also helps for
-the delta. Is it as effective as it is for the option price? Quantify your
-answer.}
-\tabplaceholder{Variance reduction for the delta: plain versus control
-variate estimator.}{tab:q4-cv}
-
-%=============================================================================
-\newpage
-\section*{Appendix: Hints for producing figures and tables from Python}
-%=============================================================================
-Delete this appendix before submitting. It only shows how to get the output
-of your notebook into this document.
-
-\subsection*{1. Figures}
-
-Save the figure from the notebook \emph{before} you call
-\texttt{plt.show()}, into a \texttt{figures/} folder next to this file:
-
-\begin{lstlisting}
-import matplotlib.pyplot as plt
-
-fig, ax = plt.subplots(figsize=(6, 4))
-ax.scatter(S_T, error, s=4)
-ax.set_xlabel("Terminal stock price")
-ax.set_ylabel("Hedging error")
-
-# PDF keeps the plot sharp at any zoom; use dpi=300 with .png if you prefer
-fig.savefig("figures/q1_error.pdf", bbox_inches="tight")
-plt.show()
-\end{lstlisting}
-
-Then replace a placeholder box with:
-
-\begin{lstlisting}[language=TeX]
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.8\linewidth]{q1_error.pdf}
-  \caption{Hedging error against terminal stock price.}
-  \label{fig:q1-error}
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.5\linewidth]{q4c_control_variate_scatter.pdf}
+\caption{Arithmetic against geometric pathwise estimator, per path ($P=5{,}000$).}
+\label{fig:q4-cv}
 \end{figure}
-\end{lstlisting}
-
-\texttt{\textbackslash graphicspath\{\{figures/\}\}} is already set, so the
-file name alone is enough. Refer to the figure in the text with
-\texttt{\textbackslash ref\{fig:q1-error\}}.
-
-\subsection*{2. Tables from a pandas DataFrame}
-
-Round and rename first, then let pandas write the LaTeX:
-
-\begin{lstlisting}
-summary = df.groupby("N")["error"].agg(["mean", "var"]).round(4)
-summary.columns = ["Mean", "Variance"]
-
-summary.to_latex("tables/q1_summary.tex",
-                 index=False,
-                 float_format="%.4f",
-                 caption="Hedging error over 10,000 paths.",
-                 label="tab:q1-moments")
-\end{lstlisting}
-
-Two things to know:
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item Passing \texttt{caption=} and \texttt{label=} makes pandas emit a
-        complete \texttt{table} float, so in LaTeX you only write
-        \texttt{\textbackslash input\{tables/q1\_summary.tex\}} at top level.
-  \item Without \texttt{caption=} you get only the \texttt{tabular}, which you
-        must wrap yourself (and then paste the output instead of using
-        \texttt{\textbackslash input} if you want a single self-contained
-        file).
-\end{itemize}
-
-\begin{lstlisting}[language=TeX]
-\begin{table}[H]
-  \centering
-  \input{tables/q1_summary.tex}
-\end{table}
-\end{lstlisting}
-
-\texttt{booktabs} rules (\texttt{\textbackslash toprule},
-\texttt{\textbackslash midrule}, \texttt{\textbackslash bottomrule}) are
-already loaded; use them if you build a table by hand. Keep
-\texttt{float\_format="\%.4f"} so every column has the same precision, and
-\texttt{index=False} unless the index is meaningful.
-
-\subsection*{3. Code listings}
-
-Do not retype code. Point LaTeX at the submitted file and, if needed, select
-the relevant lines:
-
-\begin{lstlisting}[language=TeX]
-\lstinputlisting[language=Python, firstline=42, lastline=78]{code.py}
-\end{lstlisting}
-
-This guarantees the PDF, the notebook and the \texttt{.py} file never
-disagree.
-
-\subsection*{4. Formatting reminders}
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-  \item Use \texttt{[H]} (from the \texttt{float} package) to keep a float
-        where you put it, and \texttt{\textbackslash clearpage} if a large
-        figure or table leaves a bad page break.
-  \item Number tables and figures consistently and refer to them by
-        \texttt{\textbackslash ref}; never write ``the table below''.
-  \item Ten pages is a hard limit: the grey boxes here are guides, not
-        content.
-\end{itemize}
+\input{tables/q4c_delta_control_variate.tex}
+\textbf{Yes, it helps.} Using the pathwise delta of the geometric option as the control (its mean is known: the analytic geometric delta, 0.5580) cuts the variance of the delta estimate by a factor of 102 and the standard error from 0.0081 to 0.0008. The corrected delta, 0.5624, matches the reference value (the plain estimate was about 1.3 standard errors too high). \textbf{But it is far less effective than for the price} (a factor of 6,531): the correlation is 0.9951 for the delta against 0.99992 for the price. The reason is the indicator $\mathbb I(\bar S>K)$ in the delta: it is discontinuous, so on the few paths where the arithmetic average finishes above $K$ and the geometric one below (17 of 5,000), the two estimators differ by a full jump instead of a few cents; these paths account for 99.9\% of the remaining variance. The price payoff $\max(\bar S-K,0)$ is continuous, so the two payoffs stay almost identical. (Using the geometric \emph{price} as a control for the delta, last column of the table, is much worse: only a factor of 2.4.)
 
 \end{document}
